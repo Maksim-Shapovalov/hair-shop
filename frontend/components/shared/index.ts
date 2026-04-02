@@ -8,3 +8,6 @@ export { FilterCheckbox } from "./filter-checkbox";
 export { Filters } from "./Filters";
 export { RangeSlider } from "./Range-slider";
 export { SortPopupLoader } from "./Sort-popup-loader";
+export { CheckboxFilterGroup } from "./Checkbox-filter-group";
+export { ProductCard } from "./Product-card";
+export { ProductsGroupList } from "./Products-group-list";
