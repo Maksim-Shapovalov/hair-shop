@@ -53,4 +53,26 @@ export class ProductsQueryBuilder {
       )
       .getOne();
   }
+
+  async findProductsByName(query: string) {
+    const preferredPhotoIdSubquery = this.productRepository.manager
+      .createQueryBuilder()
+      .select('p.id')
+      .from(Photos, 'p')
+      .where('p.productId = product.id')
+      .orderBy('p.isMainPic', 'DESC')
+      .addOrderBy('p.id', 'DESC')
+      .limit(1);
+
+    return this.productRepository
+      .createQueryBuilder('product')
+      .where('product.name ILIKE :query', { query: `%${query}%` })
+      .leftJoinAndMapOne(
+        'product.photo',
+        Photos,
+        'photo',
+        `photo.id = (${preferredPhotoIdSubquery.getQuery()})`,
+      )
+      .getMany();
+  }
 }

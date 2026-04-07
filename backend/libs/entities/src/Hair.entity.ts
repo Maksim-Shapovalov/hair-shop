@@ -25,6 +25,9 @@ export class Hair {
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
 
+  @Column({ type: 'uuid' })
+  categoryId: string;
+
   @OneToOne(() => Photos, (photos) => photos.hair, {
     onDelete: 'CASCADE',
     nullable: true,

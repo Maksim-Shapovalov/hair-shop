@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import { Categories, Container } from ".";
-import { SortPopupLoader } from "./Sort-popup-loader";
 
 interface Props {
   className?: string;
@@ -14,9 +13,8 @@ export const TopBar: React.FC<Props> = ({ className }) => {
         className,
       )}
     >
-      <Container className="flex items-center justify-between">
+      <Container className="flex items-center justify-center">
         <Categories />
-        <SortPopupLoader />
       </Container>
     </div>
   );

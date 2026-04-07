@@ -5,6 +5,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
@@ -15,6 +16,7 @@ import {
   ApiBody,
   ApiConsumes,
   ApiOperation,
+  ApiQuery,
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
@@ -52,8 +54,9 @@ export class HairsController {
   @Get()
   @ApiOperation({ summary: 'Get all hairs' })
   @ApiResponse({ status: 200, description: 'Hairs list' })
-  async getAllHairs() {
-    return this.hairsService.getAllHairs();
+  @ApiQuery({ name: 'query', type: String, required: false })
+  async getAllHairs(@Query('query') query?: string) {
+    return this.hairsService.getAllHairs(query);
   }
 
   @Put(':id')

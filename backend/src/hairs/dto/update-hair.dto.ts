@@ -7,6 +7,7 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  IsUUID,
 } from 'class-validator';
 
 export class UpdateHairDto {
@@ -45,4 +46,13 @@ export class UpdateHairDto {
   @IsOptional()
   @Type(() => Number)
   price?: number;
+
+  @ApiProperty({
+    description: 'Category UUID',
+    example: 'b9bc7094-b772-4d53-b1ed-c5261457c7ec',
+    required: false,
+  })
+  @IsUUID()
+  @IsOptional()
+  categoryId?: string;
 }

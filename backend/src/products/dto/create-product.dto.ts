@@ -1,5 +1,11 @@
 import { Type } from 'class-transformer';
-import { IsNotEmpty, IsNumber, IsPositive, IsString } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsPositive,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 
 export class CreateProductDto {
   @IsString()
@@ -15,4 +21,8 @@ export class CreateProductDto {
   @IsPositive()
   @Type(() => Number)
   price: number;
+
+  @IsUUID()
+  @IsNotEmpty()
+  categoryId: string;
 }

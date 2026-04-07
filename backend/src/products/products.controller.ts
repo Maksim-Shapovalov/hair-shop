@@ -5,6 +5,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
@@ -54,10 +55,10 @@ export class ProductsController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Get all hairs' })
-  @ApiResponse({ status: 200, description: 'Hairs list' })
-  async getAllProducts() {
-    return this.productsService.getAllProducts();
+  @ApiOperation({ summary: 'Get all products' })
+  @ApiResponse({ status: 200, description: 'Products list' })
+  async getAllProducts(@Query('query') query?: string) {
+    return this.productsService.getAllProducts(query);
   }
 
   @Put(':id')

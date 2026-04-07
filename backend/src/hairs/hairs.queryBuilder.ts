@@ -53,4 +53,26 @@ export class HairQueryBuilder {
       )
       .getOne();
   }
+
+  async findHairsByName(query: string) {
+    const preferredPhotoIdSubquery = this.hairRepository.manager
+      .createQueryBuilder()
+      .select('p.id')
+      .from(Photos, 'p')
+      .where('p.hairId = hair.id')
+      .orderBy('p.isMainPic', 'DESC')
+      .addOrderBy('p.id', 'DESC')
+      .limit(1);
+
+    return this.hairRepository
+      .createQueryBuilder('hair')
+      .where('hair.name ILIKE :query', { query: `%${query}%` })
+      .leftJoinAndMapOne(
+        'hair.photo',
+        Photos,
+        'photo',
+        `photo.id = (${preferredPhotoIdSubquery.getQuery()})`,
+      )
+      .getMany();
+  }
 }

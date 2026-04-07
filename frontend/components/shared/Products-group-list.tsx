@@ -4,22 +4,33 @@ import { ProductCard } from "./Product-card";
 import { useIntersection } from "react-use";
 import { Title } from "./Title";
 import React from "react";
+import { useCategoryStore } from "@/src/store/category";
 
 interface Props {
   title: string;
-  items: any[];
+  items: {
+    id: string | number;
+    name: string;
+    price: number;
+    imageUrl?: string;
+  }[];
   categoryId: number;
+  itemType?: "hair" | "product";
+  viewMode?: "grid" | "list";
   listClassName?: string;
   className?: string;
 }
 
 export const ProductsGroupList: React.FC<Props> = ({
-  title,
+  title = "",
   items,
   categoryId,
+  itemType = "product",
+  viewMode = "grid",
   listClassName,
   className,
 }) => {
+  const setActiveId = useCategoryStore((state) => state.setActiveId);
   const intersectionRef = React.useRef<HTMLDivElement>(null);
   const intersection = useIntersection(
     intersectionRef as React.RefObject<HTMLElement>,
@@ -28,9 +39,9 @@ export const ProductsGroupList: React.FC<Props> = ({
 
   React.useEffect(() => {
     if (intersection?.isIntersecting) {
-      console.log(title, categoryId);
+      setActiveId(categoryId);
     }
-  }, [categoryId, intersection?.isIntersecting, title]);
+  }, [categoryId, intersection?.isIntersecting, setActiveId, title]);
 
   return (
     <div ref={intersectionRef} className={className} id={title}>
@@ -39,7 +50,9 @@ export const ProductsGroupList: React.FC<Props> = ({
         {items.map((item, i) => (
           <ProductCard
             key={item.id}
-            // id={item.id}
+            id={item.id}
+            type={itemType}
+            viewMode={viewMode}
             name={item.name}
             imageUrl={item.imageUrl}
             price={item.price}

@@ -1,3 +1,4 @@
+import { Category } from '@entities';
 import { Hair } from '@entities/Hair.entity';
 import { Photos } from '@entities/Photos.entity';
 import { Product } from '@entities/Product.entity';
@@ -17,7 +18,7 @@ export class DatabaseFactory implements TypeOrmOptionsFactory {
       username: this.configService.get<string>('DB_USERNAME'),
       password: this.configService.get<string>('DB_PASSWORD'),
       database: this.configService.get<string>('DB_NAME'),
-      entities: [Hair, Product, Photos],
+      entities: [Hair, Product, Photos, Category],
       synchronize: true,
     };
   }

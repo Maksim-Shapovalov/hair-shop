@@ -7,6 +7,7 @@ import { DatabaseModule } from '@database/database.module';
 import { PhotosModule } from './photos/photos.module';
 import { HairsModule } from './hairs/hairs.module';
 import { ProductsModule } from './products/products.module';
+import { CategoryModule } from './category/category.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ProductsModule } from './products/products.module';
     PhotosModule,
     HairsModule,
     ProductsModule,
+    CategoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

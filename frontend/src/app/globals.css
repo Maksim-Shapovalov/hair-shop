@@ -153,6 +153,10 @@ body {
   font-family: var(--font-libre-franklin), sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .font-handwriting {
   font-family: var(--font-give-you-glory), cursive;
 }

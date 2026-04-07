@@ -27,6 +27,12 @@ export class CreateHairUploadDto extends CreateHairDto {
   declare price: number;
 
   @ApiProperty({
+    description: 'Category UUID',
+    example: 'b9bc7094-b772-4d53-b1ed-c5261457c7ec',
+  })
+  declare categoryId: string;
+
+  @ApiProperty({
     type: 'array',
     items: { type: 'string', format: 'binary' },
     description: 'Hair photos (multipart files)',
