@@ -1,12 +1,64 @@
+"use client";
+
+import React from "react";
 import { CheckboxFilterGroup, FilterCheckbox, RangeSlider } from ".";
 import { Input } from "../ui";
 import { Title } from "./Title";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface Props {
   className?: string;
 }
 
+interface PropsPrice {
+  priceFrom: number;
+  priceTo: number;
+}
+
+const DEFAULT_PRICES: PropsPrice = {
+  priceFrom: 0,
+  priceTo: 1000,
+};
+
 export const Filters: React.FC<Props> = ({ className }) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const [prices, setPrice] = React.useState<PropsPrice>(DEFAULT_PRICES);
+
+  const writePricesToQuery = React.useCallback(
+    (next: PropsPrice) => {
+      const params = new URLSearchParams(searchParams?.toString() ?? "");
+      params.set("priceFrom", String(next.priceFrom));
+      params.set("priceTo", String(next.priceTo));
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
+
+  React.useEffect(() => {
+    const from = searchParams?.get("priceFrom");
+    const to = searchParams?.get("priceTo");
+    if (from === null || to === null) return;
+    const priceFrom = Number(from);
+    const priceTo = Number(to);
+    if (Number.isNaN(priceFrom) || Number.isNaN(priceTo)) return;
+    setPrice({ priceFrom, priceTo });
+  }, [searchParams]);
+
+  const onChangePriceFrom = (name: keyof PropsPrice, value: number) => {
+    const next = { ...prices, [name]: value };
+    setPrice(next);
+    writePricesToQuery(next);
+  };
+
+  const onRangeChange = (priceFrom: number, priceTo: number) => {
+    const next = { priceFrom, priceTo };
+    setPrice(next);
+    writePricesToQuery(next);
+  };
+
   return (
     <div className={className}>
       <Title text="Фильтрация" size="xs" className="mb-5 font-bold" />
@@ -22,12 +74,32 @@ export const Filters: React.FC<Props> = ({ className }) => {
             placeholder="0"
             min={0}
             max={1000}
-            defaultValue={0}
+            value={String(prices.priceFrom || "0")}
+            onChange={(e) =>
+              onChangePriceFrom("priceFrom", Number(e.target.value))
+            }
           />
-          <Input type="number" placeholder="1000" min={100} max={1000} />
+          <Input
+            type="number"
+            placeholder="1000"
+            min={100}
+            max={1000}
+            value={String(prices.priceTo || "1000")}
+            onChange={(e) =>
+              onChangePriceFrom("priceTo", Number(e.target.value))
+            }
+          />
         </div>
 
-        <RangeSlider min={0} max={1000} step={1} value={[0, 1000]} />
+        <RangeSlider
+          min={0}
+          max={1000}
+          step={1}
+          value={[prices.priceFrom || 0, prices.priceTo || 1000]}
+          onValueChange={([priceFrom, priceTo]) =>
+            onRangeChange(priceFrom, priceTo)
+          }
+        />
       </div>
       <CheckboxFilterGroup
         title="Стили"

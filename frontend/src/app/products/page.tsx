@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { Suspense, useEffect } from "react";
 import {
   Container,
   Filters,
@@ -9,56 +9,28 @@ import {
   TopBar,
 } from "@/components/shared";
 import { cn } from "@/lib/utils";
-
-const demoProducts = [
-  {
-    id: 1,
-    name: "Каштан",
-    price: 100,
-    imageUrl:
-      "https://lovebeautyandplanet.in/cdn/shop/articles/520-x-373-An_Easy_Wavy_Hair_Routine_For_Beginners_a.jpg?v=1704775483",
-  },
-  {
-    id: 2,
-    name: "Блонд",
-    price: 100,
-    imageUrl: "https://best-master.by/image/catalog/16.ottenkiblonda1.jpg",
-  },
-  {
-    id: 3,
-    name: "Рыжие",
-    price: 100,
-    imageUrl:
-      "https://s0.tchkcdn.com/g-Z_oKS7a2JvLZxAzCUo-pcg/13/602080/680x0/w/0/3ad_0e418e8a73fcbd34606be035de88532e.jpg",
-  },
-  {
-    id: 4,
-    name: "Черные",
-    price: 100,
-    imageUrl:
-      "https://avatars.mds.yandex.net/i?id=6a5314a25ea4610238f6e2f89f55e6b915669ff7-4077743-images-thumbs&n=13",
-  },
-  {
-    id: 5,
-    name: "Розовые",
-    price: 100,
-    imageUrl:
-      "https://makeup.ru/storage/articles/109340/conversions/tB5WtHwwoAGxAsQGwBqOap9L7GEQ4SzCIVs1fIWG-content_front.jpg?resized",
-  },
-  {
-    id: 6,
-    name: "Розовые",
-    price: 100,
-    imageUrl:
-      "https://makeup.ru/storage/articles/109340/conversions/tB5WtHwwoAGxAsQGwBqOap9L7GEQ4SzCIVs1fIWG-content_front.jpg?resized",
-  },
-];
+import {
+  groupProductsByCategory,
+  type ProductCategoryGroup,
+} from "@/services/products";
+import { Api } from "@/services/api-client";
 
 export default function ProductsPage() {
   const [viewMode, setViewMode] = React.useState<"grid" | "list">("grid");
+  const [results, setResults] = React.useState<ProductCategoryGroup[]>([]);
+
+  useEffect(() => {
+    const fetchResults = async () => {
+      const flat = await Api.products.searchAllProducts();
+      setResults(groupProductsByCategory(flat));
+    };
+    fetchResults();
+  }, []);
+
   const listClassName = cn(
-    "gap-[50px]",
-    viewMode === "grid" ? "grid-cols-3" : "grid-cols-1",
+    viewMode === "grid"
+      ? "grid-cols-3 gap-[50px]"
+      : "grid-cols-1 gap-4",
   );
 
   return (
@@ -68,7 +40,9 @@ export default function ProductsPage() {
       <Container className="mt-10 pb-14">
         <div className="flex gap-[80px]">
           <div className="w-[250px]">
-            <Filters />
+            <Suspense fallback={<div className="min-h-[200px]" aria-hidden />}>
+              <Filters />
+            </Suspense>
           </div>
 
           <div className="flex-1">
@@ -98,48 +72,16 @@ export default function ProductsPage() {
               </div>
             </div>
             <div className="flex flex-col gap-16">
-              <ProductsGroupList
-                title="Кератин"
-                items={demoProducts}
-                categoryId={1}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
-              <ProductsGroupList
-                title="Масло"
-                items={demoProducts}
-                categoryId={2}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
-              <ProductsGroupList
-                title="Сыворотки"
-                items={demoProducts}
-                categoryId={3}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
-              <ProductsGroupList
-                title="Термозащита"
-                items={demoProducts}
-                categoryId={4}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
-              <ProductsGroupList
-                title="Маски"
-                items={demoProducts}
-                categoryId={5}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
-              <ProductsGroupList
-                title="Инструменты"
-                items={demoProducts}
-                categoryId={6}
-                viewMode={viewMode}
-                listClassName={listClassName}
-              />
+              {results.map((group) => (
+                <ProductsGroupList
+                  key={group.category.id}
+                  title={group.category.name}
+                  items={group.items}
+                  category={group.category}
+                  viewMode={viewMode}
+                  listClassName={listClassName}
+                />
+              ))}
             </div>
           </div>
         </div>

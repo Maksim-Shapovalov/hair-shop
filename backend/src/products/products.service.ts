@@ -25,7 +25,9 @@ export class ProductsService {
     createProductDto: CreateProductDto,
     files: Express.Multer.File[],
   ): Promise<{ product: Product; photos: Photos[] }> {
-    await this.categoryService.validateProductCategory(createProductDto.categoryId);
+    await this.categoryService.validateProductCategory(
+      createProductDto.categoryId,
+    );
 
     try {
       const product = await this.productRepository.save(createProductDto);

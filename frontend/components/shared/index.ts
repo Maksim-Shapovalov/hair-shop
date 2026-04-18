@@ -12,3 +12,7 @@ export { CheckboxFilterGroup } from "./Checkbox-filter-group";
 export { ProductCard } from "./Product-card";
 export { ProductsGroupList } from "./Products-group-list";
 export { SearchInput } from "./Search-input";
+export { ProductPhotosSection } from "./Product-photos-section";
+export { AddToCartButton } from "./add-to-cart-button";
+export { BackNavButton } from "./back-nav-button";
+export { CartSummaryButton } from "./cart-summary-button";

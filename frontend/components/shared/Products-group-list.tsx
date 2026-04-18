@@ -13,8 +13,12 @@ interface Props {
     name: string;
     price: number;
     imageUrl?: string;
+    description?: string;
   }[];
-  categoryId: number;
+  category: {
+    id: string;
+    name: string;
+  };
   itemType?: "hair" | "product";
   viewMode?: "grid" | "list";
   listClassName?: string;
@@ -24,7 +28,7 @@ interface Props {
 export const ProductsGroupList: React.FC<Props> = ({
   title = "",
   items,
-  categoryId,
+  category,
   itemType = "product",
   viewMode = "grid",
   listClassName,
@@ -39,15 +43,15 @@ export const ProductsGroupList: React.FC<Props> = ({
 
   React.useEffect(() => {
     if (intersection?.isIntersecting) {
-      setActiveId(categoryId);
+      setActiveId(category.name);
     }
-  }, [categoryId, intersection?.isIntersecting, setActiveId, title]);
+  }, [category.name, intersection?.isIntersecting, setActiveId, title]);
 
   return (
     <div ref={intersectionRef} className={className} id={title}>
       <Title text={title} size="lg" className="font-extrabold mb-5" />
       <div className={cn("grid grid-cols-3 gap-[50px]", listClassName)}>
-        {items.map((item, i) => (
+        {items.map((item) => (
           <ProductCard
             key={item.id}
             id={item.id}
@@ -56,7 +60,7 @@ export const ProductsGroupList: React.FC<Props> = ({
             name={item.name}
             imageUrl={item.imageUrl}
             price={item.price}
-            count={i % 2}
+            description={item.description}
           />
         ))}
       </div>
