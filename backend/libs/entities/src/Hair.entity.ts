@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { BaseColor } from './enum';
 import { Photos } from './Photos.entity';
 
@@ -25,12 +25,12 @@ export class Hair {
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
 
-  @Column({ type: 'uuid' })
-  categoryId: string;
-
-  @OneToOne(() => Photos, (photos) => photos.hair, {
+  @OneToMany(() => Photos, (photos) => photos.hair, {
     onDelete: 'CASCADE',
     nullable: true,
   })
-  photo: Photos;
+  photos: Photos[];
+
+  // Virtual field for query builder projection of preferred photo.
+  photo?: Photos;
 }

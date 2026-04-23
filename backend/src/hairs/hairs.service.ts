@@ -25,8 +25,6 @@ export class HairsService {
     createHairDto: CreateHairDto,
     files: Express.Multer.File[],
   ): Promise<{ hair: Hair; photos: Photos[] }> {
-    await this.categoryService.validateHairCategory(createHairDto.categoryId);
-
     try {
       const hair = await this.hairRepository.save(createHairDto);
       const photos = await this.photosService.uploadPhotos(files, {

@@ -15,7 +15,7 @@ export const minioClientFactory: FactoryProvider<Minio.Client | undefined> = {
     try {
       const minioClient = new Minio.Client({
         endPoint: configService.get<string>('MINIO_ENDPOINT', 'localhost'),
-        port: +configService.get<number>('MINIO_PORT', 443),
+        port: +configService.get<number>('MINIO_PORT', 9000),
         useSSL,
         accessKey: configService.get<string>('MINIO_ROOT_USER', 'minioadmin'),
         secretKey: configService.get<string>(

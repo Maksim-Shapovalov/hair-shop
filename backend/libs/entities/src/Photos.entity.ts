@@ -3,7 +3,6 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
-  OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Hair } from './Hair.entity';
@@ -29,7 +28,7 @@ export class Photos {
   @Column({ type: 'uuid', nullable: true })
   productId: string;
 
-  @OneToOne(() => Hair, (hair) => hair.id, {
+  @ManyToOne(() => Hair, (hair) => hair.photos, {
     onDelete: 'CASCADE',
     nullable: true,
   })
